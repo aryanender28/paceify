@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paceify warm ivory (Stitch light-surface), so the native launch window matches the splash. -->
+    <color name="paceify_ivory">#F6F5F0</color>
+</resources>
