@@ -10,6 +10,13 @@ paceify/
   mobile/    Flutter (Material 3) app, Provider state management
 ```
 
+## Try it
+
+* **Android app:** download `app-release.apk` from the [latest release](https://github.com/aryanender28/paceify/releases/latest) and install it (allow "Install unknown apps" for your browser or file manager when Android asks). It's already connected to the live API, so just create an account in the app. There's no shared demo login.
+* **Live API:** `https://paceify-vtj0.onrender.com/api` (health check: [`/api/health`](https://paceify-vtj0.onrender.com/api/health)).
+
+The API runs on Render's free tier, which sleeps after about 15 minutes without traffic. The first request after that can take up to a minute, so if the app says the server took too long, wait a moment and try again. Opening the health check link first wakes it up.
+
 ## Requirements
 
 | Tool | Version |
@@ -112,7 +119,7 @@ The tests start a throwaway in-memory MongoDB (no setup or Atlas needed). They e
 
 ## API
 
-Base URL: `http://localhost:4000/api`. All bodies are JSON.
+Base URL: `https://paceify-vtj0.onrender.com/api` (live) or `http://localhost:4000/api` (local). All bodies are JSON.
 
 **Responses**
 
@@ -208,16 +215,13 @@ Results are sorted by due date.
 
 ## Mobile (Flutter)
 
-The app code lives in `mobile/lib`. Platform folders (`android/`, `ios/`) are not committed yet. Generate them once:
+The app code lives in `mobile/lib`.
 
 ```bash
 cd mobile
-flutter create . --project-name paceify --org com.paceify --platforms android,ios
 flutter pub get
 flutter test
 ```
-
-`flutter create .` only adds missing files. It won't overwrite `lib/` or `test/`.
 
 ### Run
 
@@ -234,7 +238,16 @@ flutter run --dart-define=API_BASE_URL=http://localhost:4000/api
 flutter run --dart-define=API_BASE_URL=http://192.168.1.20:4000/api
 ```
 
-For **release** Android builds, add `<uses-permission android:name="android.permission.INTERNET"/>` to `android/app/src/main/AndroidManifest.xml` (Flutter only adds it for debug builds).
+### Release build (live API)
+
+The API address is set at build time; it is not stored in the source code. Include the `/api` suffix:
+
+```bash
+cd mobile
+flutter build apk --release --dart-define=API_BASE_URL=https://paceify-vtj0.onrender.com/api
+```
+
+The APK is written to `mobile/build/app/outputs/flutter-apk/app-release.apk`. It's signed with the debug key, which is fine for installing directly but not for the Play Store.
 
 ### Structure
 

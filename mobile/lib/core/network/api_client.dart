@@ -26,8 +26,10 @@ class ApiException implements Exception {
 
 /// Thin JSON client for the Paceify API. Returns the decoded response body; throws [ApiException].
 class ApiClient {
-  ApiClient({http.Client? httpClient, this.baseUrl = ApiConstants.baseUrl})
-      : _http = httpClient ?? http.Client();
+  ApiClient({http.Client? httpClient, String baseUrl = ApiConstants.baseUrl})
+      // Paths start with '/', so a trailing slash on the base would give '//auth/...'.
+      : baseUrl = baseUrl.replaceFirst(RegExp(r'/+$'), ''),
+        _http = httpClient ?? http.Client();
 
   final http.Client _http;
   final String baseUrl;
